@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "Kyndro — Job Applications on Autopilot",
+  "description": "Automatically apply to matching jobs with tailored materials",
+  "version": "0.1.0",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://www.linkedin.com/*",
+    "https://linkedin.com/*",
+    "https://boards.greenhouse.io/*",
+    "https://jobs.lever.co/*"
+  ],
+  "background": {
+    "service_worker": "background/index.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.linkedin.com/jobs/*",
+        "https://linkedin.com/jobs/*"
+      ],
+      "js": ["content/linkedin.js"]
+    },
+    {
+      "matches": [
+        "https://boards.greenhouse.io/*"
+      ],
+      "js": ["content/greenhouse.js"]
+    },
+    {
+      "matches": [
+        "https://jobs.lever.co/*"
+      ],
+      "js": ["content/lever.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup/index.html",
+    "default_title": "Kyndro"
+  },
+  "icons": {
+    "16": "icon-16.png",
+    "48": "icon-48.png",
+    "128": "icon-128.png"
+  }
+}
